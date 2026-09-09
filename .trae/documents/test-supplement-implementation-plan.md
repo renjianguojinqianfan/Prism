@@ -1,5 +1,7 @@
 # 测试补充实现计划（P0 + P1）
 
+> **历史文档（2026-09-10 标注）**：本计划已执行完成（新增 22 用例：api.test.ts +7、analyzer.test.ts +11、loadModels.test.ts +4）。后续 `refactor-frontend-direct-analyze-plan` 已删除 `streamAnalysis`/`fetchAnalysis`，相关测试迁移至 `directStreamAnalysis`；`loadModels` 已从 `DiscussionContext.tsx` 迁至 `store/reducer.ts`；后端已移除。当前测试体系（131 用例 / 10 文件）以 `docs/testing.md` 与实际测试文件为准。
+
 > 依据：`docs/test-gap-report-2026-07-12.md`（已核实准确）
 > 范围：P0（streamChat / streamAnalysis 核心）+ P1（边界用例 / fetchAnalysis / loadModels）
 > 不含：P2 后端 `/api/analyze` 多消息集成（留作后续）、讨论编排（报告 §3 标记人工复查）

@@ -1,5 +1,7 @@
 # 重构 main.py 为分层架构 + pytest 脚手架
 
+> **历史文档 / 已作废（2026-09-10 标注）**：本计划描述的后端分层架构已于 2026-07-13（`590397d`）随整个 `backend/` 目录移除，分析改为前端直连。本文档仅作历史参考，不代表当前架构。当前架构见 `docs/context.md`。
+
 ## 摘要
 
 将根目录 377 行单文件 `main.py` 拆分为 `backend/` 目录下的分层包结构（app/main + config + schemas + services + api），并通过依赖注入让 httpx 客户端可被测试替换，同时搭建 pytest 脚手架（conftest + 2 个示例测试）验证可测试性。行为零变更，同步更新 AGENTS.md / readme.md / .gitignore 等所有受影响上下文。

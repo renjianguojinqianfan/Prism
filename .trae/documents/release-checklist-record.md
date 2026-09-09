@@ -15,29 +15,26 @@
 |--------|------|------|
 | main 分支最新 | ☐ | `git pull prism main` |
 | 无未提交改动 | ☐ | `git status` 干净 |
-| make verify 通过 | ☐ | 82 前端测试 + 63 后端测试 + typecheck + build |
+| make verify 通过 | ☐ | 131 前端测试 + typecheck + build |
 
 ## 2. 文档检查
 
 | 检查项 | 结果 | 备注 |
 |--------|------|------|
-| backend/requirements.txt 版本准确 | ☐ | |
-| backend/requirements-dev.txt 版本准确 | ☐ | |
 | frontend/package.json 版本准确 | ☐ | |
 | AGENTS.md 技术栈描述准确 | ☐ | |
 | docs/context.md 架构说明准确 | ☐ | |
 | README.md 安装命令可执行 | ☐ | |
 | ci.yml 触发条件与版本正确 | ☐ | |
 | codeql.yml 语言矩阵正确 | ☐ | |
-| dependabot.yml 三生态配置正确 | ☐ | |
-| pre-commit hook 存在且可执行 | ☐ | |
-| commit-msg hook 存在且可执行 | ☐ | |
+| dependabot.yml 两生态配置正确 | ☐ | npm / github-actions |
+| .githooks/pre-commit 存在 | ☐ | 运行 test:run + typecheck |
+| .githooks/commit-msg 存在 | ☐ | 校验提交格式 |
 
 ## 3. 端到端测试
 
 | 检查项 | 结果 | 备注 |
 |--------|------|------|
-| 后端健康检查 200 | ☐ | `{"status":"ok"}` |
 | 前端页面正常渲染 | ☐ | 标题 + 输入框 + 模型配置 |
 | 控制台无 [error] 日志 | ☐ | 404 已修复 |
 | favicon 加载正常（无 404） | ☐ | 只请求 /vite.svg |

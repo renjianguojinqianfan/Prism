@@ -41,7 +41,7 @@
 | `src/services/api.test.ts` | 13 | `buildAPIHistory`（7：含超长历史截断）+ `streamChat` 流式调用层（6：正常流/非200/无body/JSON失败/abort透传/网络错误）|
 | `src/services/discussionEngine.test.ts` | 9 | 编排引擎：正常完成/reset/skip/paused/未配Key/interject/模拟vs真实/空模型状态 |
 | `src/services/simulator.test.ts` | 8 | generateSimReply（simulatorId 匹配 + 缺失回退）|
-| `src/utils/sleep.test.ts` | 7 | sleep + genId |
+| `src/utils/sleep.test.ts` | 6 | sleep + genId |
 | `src/utils/sse.test.ts` | 6 | parseSSEStream（多条/跨chunk/非data行/DONE/空流/前缀切片）|
 | `src/store/loadModels.test.ts` | 4 | localStorage 迁移（无存储/新key/legacy迁移/损坏数据回退）|
 | `src/utils/escape.test.ts` | 4 | escapeHtml（纯字符串映射实现）|

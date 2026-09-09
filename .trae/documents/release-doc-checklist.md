@@ -8,8 +8,6 @@
 
 | 文件 | 检查内容 |
 |------|---------|
-| [backend/requirements.txt](../../backend/requirements.txt) | fastapi / uvicorn / pydantic / httpx 版本下限 |
-| [backend/requirements-dev.txt](../../backend/requirements-dev.txt) | pytest / pytest-asyncio / respx 版本下限 |
 | [frontend/package.json](../../frontend/package.json) | vite / vitest / @vitejs/plugin-react / react / marked 版本 |
 
 **验证方法**：读取文件内容，与 Dependabot alerts 页面交叉对比，确认无未处理的漏洞。
@@ -32,13 +30,12 @@
 
 | 文件 | 检查内容 |
 |------|---------|
-| [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | 触发分支、Node/Python 版本、permissions |
+| [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | 触发分支、Node 版本、permissions |
 | [.github/workflows/codeql.yml](../../.github/workflows/codeql.yml) | 语言矩阵、permissions |
-| [.github/dependabot.yml](../../.github/dependabot.yml) | 三个生态、schedule、ignore 规则 |
+| [.github/dependabot.yml](../../.github/dependabot.yml) | 两个生态（npm / github-actions）、schedule、ignore 规则 |
 
 **检查要点**：
-- Node.js 版本与 package.json engines 一致（当前 20）
-- Python 版本与后端一致（当前 3.11）
+- Node.js 版本与 CI 一致（当前 20）
 - CI 中的 test/typecheck/build 步骤与 Makefile 一致
 
 ## 4. 规划文档（.trae/documents/ 和 .trae/specs/）
@@ -52,8 +49,8 @@
 
 | 文件 | 检查内容 |
 |------|---------|
-| `.git/hooks/pre-commit` | 存在且可执行，运行 `make verify` |
-| `.git/hooks/commit-msg` | 存在且可执行，校验 commit message 格式 |
+| `.githooks/pre-commit` | 存在，运行前端 `test:run` + `typecheck`（通过 `core.hooksPath` 配置） |
+| `.githooks/commit-msg` | 存在，校验 commit message 格式（`<type>(<scope>): <subject>`） |
 
 ## 检查结果记录
 

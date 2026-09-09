@@ -2,7 +2,9 @@
 
 > 标记说明：`[x]` 已完成 / `[ ]` 待办；`(P1)` 为高优先级规划项
 
-## 阶段一：真实共识/分歧分析（已完成）
+## 阶段一：真实共识/分歧分析（已完成后废弃）
+
+> **已废弃**：本阶段搭建的 FastAPI 后端已于 2026-07-13（`590397d`）整体移除，分析改为前端直连（见 `.trae/documents/refactor-frontend-direct-analyze-plan.md`）。以下任务保留作为历史记录，不代表当前架构。
 
 - [x] Task 1：搭建 FastAPI 后端骨架
   - [x] SubTask 1.1：创建 `requirements.txt`（fastapi、uvicorn、pydantic）
@@ -52,7 +54,7 @@
 
 - [x] Task 10：Markdown 渲染与安全加固
   - [x] SubTask 10.1：`utils/markdown.ts` 封装 marked，`walkTokens` 转义 HTML token 防 XSS
-  - [x] SubTask 10.2：`main.py` CORS 收紧为 `PRISM_CORS_ORIGINS` 环境变量白名单
+  - [x] SubTask 10.2：`main.py` CORS 收紧为 `PRISM_CORS_ORIGINS` 环境变量白名单（已废弃：后端已移除）
   - [x] SubTask 10.3：`DiscussionContext.tsx` setTimeout 定时器追踪与卸载清理
   - [x] SubTask 10.4：`config/presetModels.ts` localStorage 键迁移 `aiRoundtable_models` → `prism_models`
   - [x] SubTask 10.5：`services/api.ts` 添加 `response.body` 非空防御检查
@@ -86,17 +88,12 @@
   - [ ] SubTask 15.3：节点点击联动滚动生效
   - [ ] SubTask 15.4：同步更新 `readme.md` 功能列表与 `agents.md` 文件清单
 
-## 已知问题（P2 待办，当前不阻塞）
+## 已知问题（P2，已完成）
 
-- [ ] (P2) Task 16：升级 vite 消除 esbuild 开发服务器漏洞
-  - 背景：GitHub Dependabot 报告 4 个漏洞（1 high + 3 moderate），根因为 `esbuild <=0.24.2`（moderate，开发服务器可被任意网站发送请求并读取响应，[GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)），传递导致 `vite <=6.4.2` 被标记为 high
+- [x] (P2) Task 16：升级 vite 消除 esbuild 开发服务器漏洞（**已完成**）
+  - 背景：GitHub Dependabot 报告 4 个漏洞（1 high + 3 moderate），根因为 `esbuild <=0.24.2`（[GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)），传递导致 `vite <=6.4.2` 被标记为 high
   - 影响范围：仅 `npm run dev` 开发服务器，`npm run build` 生产构建产物无风险
-  - 后端 Python 依赖（fastapi/uvicorn/pydantic）无漏洞
-  - SubTask 16.1：`npm install vite@latest`（当前 ^5.4.11 → 8.x，跨 3 个大版本 breaking change）
-  - SubTask 16.2：验证 `vite.config.ts` 兼容性（参考 vite 6/7/8 迁移指南），必要时调整配置
-  - SubTask 16.3：`npm run typecheck` + `npm run build` 通过
-  - SubTask 16.4：`npm run dev` 启动开发服务器冒烟测试（HMR、端口、代理）
-  - SubTask 16.5：重新运行 `npm audit --registry=https://registry.npmjs.org` 确认 0 漏洞
+  - 结果：vite 已升级至 8.1.4、vitest 至 4.1.10、@vitejs/plugin-react 至 6.0.3（见 `.trae/documents/vite-vulnerability-upgrade-plan.md`），`npm audit` 0 漏洞
 
 # Task Dependencies
 - 阶段二 Task 6-11 依赖阶段一 Task 1-5（分析能力先行）

@@ -14,7 +14,7 @@ git status   # 应无未提交改动
 make verify
 ```
 
-**通过标准**：82 前端测试 + 63 后端测试 + typecheck + build 全绿。
+**通过标准**：131 前端测试 + typecheck + build 全绿（等价 `make verify`）。
 
 ## 2. 检查文档准确性
 

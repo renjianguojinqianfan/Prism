@@ -1,5 +1,7 @@
 # 修复方案：原型 HTML 讨论结束时批量分析覆盖 LLM 自评标签
 
+> **历史文档 / 已完成（2026-09-10 标注）**：`analyzeMessages` 与 `applyTags` 已从 `index.html` 删除，讨论结束时不再覆盖已落定的 LLM 自评标签。另外，本文描述的后端 `/api/analyze/stream` 链路已随 2026-07-13 后端移除改为前端直连。本文仅作历史修复记录保留。
+
 ## 1. 问题摘要
 
 原型 `index.html` 在提交 `5f8c2cc` 中引入了增量分析 `analyzeSingleMessage()`（每条 AI 发言后即时显示 LLM 自评标签），但**未删除旧的结束时批量分析 `analyzeMessages()`**。该批量分析仍向 SSE 流式端点 `/api/analyze/stream` 发送旧格式 payload `{topic, messages}`，触发 Pydantic 422（缺少必填 `currentMessage`），回退到本地 Jaccard 启发式后，通过 `applyTags()` 用 `innerHTML` 覆盖所有 `.msg-tag-slot`，**物理抹除**讨论过程中已显示的 LLM 自评标签与「X 自评」后缀。

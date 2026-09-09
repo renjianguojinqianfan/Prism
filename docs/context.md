@@ -32,6 +32,7 @@
 - **主路径**：前端直连 LLM 自评（流式 SSE）
 - **回退路径**：前端 Jaccard 启发式分析（自评失败时回退，见 `frontend/src/services/analyzer.ts` 的 `localHeuristicAnalyze`）
 - **阈值**：Jaccard 回退路径的阈值（当前 HIGH=0.14, LOW=0.11）仅在前端一份，见 `frontend/src/services/analyzer.ts`
+- **原型命名对齐**：`index.html` 原型中前端直连自评函数名为 `streamAnalysis(model, payload, onDelta)`，与 React 版 `frontend/src/services/analyzer.ts` 的 `directStreamAnalysis` 语义一致（均浏览器端直连模型 API 自评），仅命名不同；原型已无 `ANALYZE_ENDPOINT` 等后端端点常量
 
 ### 2.4 讨论编排架构（2026-08-13 重构）
 

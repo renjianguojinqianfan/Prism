@@ -1,5 +1,7 @@
 # 测试补充计划报告（生成时间：2026-07-12）
 
+> **历史文档（2026-09-10 标注）**：本报告为 2026-07-12 时点扫描。R1（streamChat）已补齐；R2/R3（streamAnalysis/fetchAnalysis）已随 `directStreamAnalysis` 替代（见 `refactor-frontend-direct-analyze-plan.md`）；R4（loadModels）已迁至 `store/reducer.ts` 并有 `loadModels.test.ts` 4 用例；R5（后端 `/api/analyze`）已随后端移除作废；R6（讨论编排）已通过 class-based `DiscussionEngine` 重构获得独立单测（`discussionEngine.test.ts` 9 用例）。当前测试体系以 `docs/testing.md` 为准。
+
 ## 0. 扫描范围与假设
 
 - **仓库状态**：`main` 分支仅 1 个 commit（`5ace6b7 fix: index.html modelName XSS 转义修复`），无任何 merge 历史。因此"近期合并的代码"在当前仓库不成立。
