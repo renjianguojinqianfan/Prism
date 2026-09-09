@@ -50,6 +50,7 @@ docs/roadmap.md
 .mimosa/
 frontend/.mimosa/
 .workbuddy/
+.qoder/
 
 # Backend removed from repo (590397d); ignore any leftover cache dirs
 backend/

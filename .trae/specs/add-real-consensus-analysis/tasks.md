@@ -93,7 +93,8 @@
 - [x] (P2) Task 16：升级 vite 消除 esbuild 开发服务器漏洞（**已完成**）
   - 背景：GitHub Dependabot 报告 4 个漏洞（1 high + 3 moderate），根因为 `esbuild <=0.24.2`（[GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)），传递导致 `vite <=6.4.2` 被标记为 high
   - 影响范围：仅 `npm run dev` 开发服务器，`npm run build` 生产构建产物无风险
-  - 结果：vite 已升级至 8.1.4、vitest 至 4.1.10、@vitejs/plugin-react 至 6.0.3（见 `.trae/documents/vite-vulnerability-upgrade-plan.md`），`npm audit` 0 漏洞
+  - 结果：vite 已升级至 8.1.4、vitest 至 4.1.10、@vitejs/plugin-react 至 6.0.3（见 `.trae/documents/vite-vulnerability-upgrade-plan.md`），esbuild 链漏洞已消除
+  - ⚠️ 后续（2026-09-10 核实）：`npm audit` 另报告升级后新披露的 6 个漏洞（postcss/browserslist/nanoid high + vitest·@vitest/mocker·baseline-browser-mapping moderate），均 `fix available via npm audit fix`，与本 Task 的 esbuild 链无关，待单独处理
 
 # Task Dependencies
 - 阶段二 Task 6-11 依赖阶段一 Task 1-5（分析能力先行）
